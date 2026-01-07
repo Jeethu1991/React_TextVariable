@@ -1,11 +1,12 @@
-.node{
+.base-node{
     position: relative;
-    width: 260px;
+    /* width: 260px; */
     background: white;
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     border: 1px solid #e5e7eb;
     font-size: 13px;
+    /* padding: 10px; */
 }
 
 .node-header{
@@ -21,6 +22,7 @@
     padding: 16px;
     position: relative;
     min-height: 60px;
+    pointer-events:all;
 }
 
 .react-flow_handle{
@@ -37,11 +39,6 @@
 .react-flow_handle-right{
     right: -6px;
 }
-
-/* textarea{
-    width: 100%;
-    resize: none;
-} */
 
 /* ---- REMOVE REACT FLOW OUTER BOX ---- */
 .react-flow__node {

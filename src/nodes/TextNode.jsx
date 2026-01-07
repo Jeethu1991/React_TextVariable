@@ -1,44 +1,37 @@
-
-import React, {useState, useRef, useEffect} from 'react';
+import {useReactFlow } from 'reactflow';
 import BaseNode from './BaseNode';
 
-export default function TextNode(){
-    const [text, setText] = useState('');
-    const [variables, setVariables] = useState([]);
-    const textareaRef = useRef(null);
+export default function TextNode({ id, data }) {
+    const { setNodes } = useReactFlow();
 
-    useEffect(() => {
-        if(textareaRef.current){
-            textareaRef.current.style.height = 'auto';
-            textareaRef.current.style.height = textareaRef.current.scrollHeight + 'px';
-        }
-    }, [text]);
+    const onChange = (e) => {
+        const value = e.target.value;
 
-    useEffect(() => {
-    const regex = /\{\{\s*([^}]+)\s*\}\}/g;
-    const matches = [...text.matchAll(regex)];
+        setNodes((nodes) => 
+             nodes.map((node) => {
+              if(node.id === 'text'){
+                return { ...node, data: { ...node.data, value }};
+              }
+              if(node.id === 'output'){
+                return { ...node, data: { ...node.data, value} };
+              }
 
-    const vars = [
-        ...new Set(
-        matches.map(m => m[1].trim())
-        )
-    ];
-
-    setVariables(vars);
-    }, [text]);
-
+              return node;
+             })
+            );};
 
     return (
-        <BaseNode title='Text' inputs={variables} outputs={['out']}>
-            <textarea
-                ref={textareaRef}
-                placeholder='Enter text...'
-                value={text}
-                onChange={(e) => setText(e.target.value)} 
-                style={{
-                    width:'100%',
-                    resize: 'none',
-                    minHeight: '60px',}}/>
+        <BaseNode title='Text' inputs={['in']} outputs={['out']}>
+            <div className='noderag'>
+                <textarea 
+                    placeholder='Enter text...'
+                    value={data.value || ''}
+                    onChange={onChange}  
+                    style={{
+                        width:'100%',
+                        resize: 'none',
+                        minHeight: '60px',}}/>
+            </div>
         </BaseNode>
-    );
-}
+    );    
+};
